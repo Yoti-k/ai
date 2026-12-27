@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 6 — GigaChat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="chat-card">
+      <header class="header">
+        <div class="logo">G</div>
+        <div><h1>Чат с GigaChat</h1><p>Лабораторная работа №6</p></div>
+        <button id="clear" class="outline" type="button">Очистить</button>
+      </header>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message bot"><b>GigaChat</b><p>Здравствуйте! Напишите свой вопрос.</p></div>
+      </div>
+      <form id="form" class="composer">
+        <textarea id="input" rows="1" placeholder="Введите сообщение..." required></textarea>
+        <button id="send" type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@ const tokensInput = document.querySelector('#tokens-input');
 const statusDot = document.querySelector('#status-dot');
 const statusText = document.querySelector('#status-text');
 const chatsKey = 'ollama-saved-chats';
+const ollamaBaseUrl = `http://${window.location.hostname || '127.0.0.1'}:11434`;
 let chats = JSON.parse(localStorage.getItem(chatsKey) || '[]');
 let activeChatId = localStorage.getItem('ollama-active-chat') || crypto.randomUUID();
 let history = chats.find(chat => chat.id === activeChatId)?.messages || [];
@@ -63,7 +64,7 @@ function setStatus(online) { statusDot.className = online ? 'online' : 'offline'
 
 async function checkHealth() {
   try {
-    const r = await fetch('http://localhost:11434/api/tags');
+    const r = await fetch(`${ollamaBaseUrl}/api/tags`);
     setStatus(r.ok);
   } catch {
     setStatus(false);
@@ -79,7 +80,7 @@ form.addEventListener('submit', async e => {
   addMessage('user', message); history.push({ role: 'user', content: message }); saveHistory(); input.value = ''; input.style.height = 'auto'; sendButton.disabled = true;
   const typing = addMessage('assistant', 'ИИ думает…', { typing: true });
   try {
-     const response = await fetch('http://localhost:11434/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: modelInput.value.trim() || 'llama3.2', messages: [...history.slice(0, -1), { role: 'user', content: message }], stream: false, options: { temperature: Number(temperatureInput.value), num_predict: Number(tokensInput.value) } }) });
+      const response = await fetch(`${ollamaBaseUrl}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: modelInput.value.trim() || 'llama3.2', messages: [...history.slice(0, -1), { role: 'user', content: message }], stream: false, options: { temperature: Number(temperatureInput.value), num_predict: Number(tokensInput.value) } }) });
      const data = await response.json(); typing.remove();
      if (!response.ok) { addMessage('assistant', data.error || data.message || 'Произошла неизвестная ошибка.', { error: true }); return; }
      const answer = data.message?.content?.trim();
